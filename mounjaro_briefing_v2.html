@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마운자로 용량별 수급 현황 브리핑 — BRPInsight</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: #fff;
+    color: #1a1a18;
+    line-height: 1.8;
+    font-size: 15px;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 5rem;
+  }
+
+  .date-note {
+    font-size: 12px;
+    color: #888780;
+    border-left: 2px solid #e1e0d9;
+    padding-left: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 0.25rem;
+  }
+  .doc-subtitle {
+    font-size: 13px;
+    color: #888780;
+    margin-bottom: 2rem;
+  }
+
+  hr { border: none; border-top: 1px solid #e1e0d9; margin: 2rem 0; }
+
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 2.5rem 0 0.75rem;
+  }
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #52514e;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  p { margin-bottom: 0.875rem; font-size: 14px; color: #3a3a38; }
+
+  blockquote {
+    border-left: 2px solid #c3c2b7;
+    padding: 0.625rem 1rem;
+    margin: 0.75rem 0 1rem;
+    background: #f7f6f2;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: #52514e;
+  }
+  blockquote strong { color: #1a1a18; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin: 0.75rem 0 1rem;
+  }
+  th {
+    background: #f7f6f2;
+    padding: 7px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #52514e;
+    border-bottom: 1px solid #e1e0d9;
+  }
+  td {
+    padding: 7px 10px;
+    border-bottom: 0.5px solid #f0efec;
+    color: #3a3a38;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 1rem 0;
+  }
+  .kpi {
+    background: #f7f6f2;
+    border-radius: 8px;
+    padding: 0.875rem 1rem;
+  }
+  .kpi-label { font-size: 11px; color: #888780; margin-bottom: 3px; }
+  .kpi-value { font-size: 20px; font-weight: 700; color: #1a1a18; }
+
+  .chart-wrap {
+    background: #f7f6f2;
+    border-radius: 8px;
+    padding: 1.25rem 1.25rem 1rem;
+    margin: 0.75rem 0;
+  }
+  .chart-inner { position: relative; width: 100%; }
+  .chart-note {
+    font-size: 11px;
+    color: #888780;
+    margin-top: 0.5rem;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: #52514e;
+    margin-bottom: 0.75rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+  li { font-size: 14px; color: #3a3a38; margin-bottom: 0.4rem; }
+  li strong { color: #1a1a18; }
+
+  .cta-wrap {
+    text-align: center;
+    margin: 2.5rem 0 1rem;
+    padding: 1.75rem;
+    background: #1a1a18;
+    border-radius: 8px;
+  }
+  .cta-wrap p { color: #c3c2b7; font-size: 13px; margin-bottom: 1rem; }
+  .cta-wrap a {
+    display: inline-block;
+    background: #fff;
+    color: #1a1a18;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0.625rem 1.5rem;
+    border-radius: 6px;
+  }
+
+  .footer {
+    font-size: 11px;
+    color: #888780;
+    text-align: center;
+    margin-top: 1.5rem;
+  }
+</style>
+</head>
+<body>
+
+<p class="date-note">본 리포트 내 수치는 <strong>{집계기준일}</strong> 기준으로 집계되었습니다.<br>※ 가상 데이터 — 실데이터 연결 후 대체 예정</p>
+
+<h1>마운자로 용량별 수급 현황 브리핑</h1>
+<p class="doc-subtitle">BRPInsight 원외처방 데이터 · 입고 신청 · 품절 · 수급지수</p>
+
+<hr>
+
+<h2>Overview</h2>
+
+<p>마운자로가 국내에 출시된 지 {출시후경과}이 지났어요. 2025년 8월 2.5mg·5mg으로 시작해 10월 7.5mg·10mg, 2026년 6월 12.5mg·15mg까지 — 용량 라인업이 완성되어 가는 지금, 약국 현장의 수요는 어느 용량에 몰려 있을까요? 그리고 어느 용량이 가장 구하기 어려울까요?</p>
+
+<p>BRPInsight 원외처방 데이터(입고 신청 건수·품절 건수·수급지수)를 용량별로 분리하면, 단순한 "잘 팔린다"는 인상을 넘어 세 가지 서로 다른 신호가 동시에 포착돼요. 이번 리포트에서는 ① 용량별 수요 분포, ② 품절·수급 압박 현황, ③ 출시 이후 시계열 추이를 함께 살펴봅니다.</p>
+
+<hr>
+
+<h2>① 용량별 수요 분포 — 어느 용량이 가장 많이 팔리나</h2>
+
+<h3>1-1. 입고 신청은 5mg에 집중, 고용량으로 갈수록 가파르게 감소</h3>
+
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-label">총 입고 신청</div><div class="kpi-value">{총입고신청건수}</div></div>
+  <div class="kpi"><div class="kpi-label">최다 수요 용량</div><div class="kpi-value">{최다수요용량}</div></div>
+  <div class="kpi"><div class="kpi-label">{최다수요용량} 점유</div><div class="kpi-value">{최다수요용량점유율}</div></div>
+</div>
+
+<p><strong>용량별 입고 신청 건수 (단위: 건)</strong></p>
+
+<div class="chart-wrap">
+  <div class="chart-inner" style="height:230px;">
+    <canvas id="chart1" role="img" aria-label="마운자로 용량별 입고 신청 건수">2.5mg 18,200건, 5mg 28,600건, 7.5mg 17,400건, 10mg 13,800건, 12.5mg 4,100건, 15mg 2,100건.</canvas>
+  </div>
+  <p class="chart-note">단위: 건 · BRPInsight 원외처방 기준 · {집계기준일} 집계</p>
+</div>
+
+<table>
+  <thead><tr><th>용량</th><th>입고 신청</th><th>전월 대비</th></tr></thead>
+  <tbody>
+    <tr><td>2.5mg</td><td>{2.5mg_입고신청}</td><td>{2.5mg_전월비}</td></tr>
+    <tr><td>5mg</td><td>{5mg_입고신청}</td><td>{5mg_전월비}</td></tr>
+    <tr><td>7.5mg</td><td>{7.5mg_입고신청}</td><td>{7.5mg_전월비}</td></tr>
+    <tr><td>10mg</td><td>{10mg_입고신청}</td><td>{10mg_전월비}</td></tr>
+    <tr><td>12.5mg</td><td>{12.5mg_입고신청}</td><td>{12.5mg_전월비}</td></tr>
+    <tr><td>15mg</td><td>{15mg_입고신청}</td><td>{15mg_전월비}</td></tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <strong>분석관점</strong><br>
+  5mg 집중 현상은 증량 패턴상 자연스럽지만, 단순 "잘 팔린다"는 해석보다 "4주 시작 후 첫 증량 구간에서 머무는 환자 비중이 높다"는 신호로 읽어야 해요. 비용 부담이 커지는 7.5mg 이상에서 수요가 꺾이는 흐름도 주목할 포인트죠.
+</blockquote>
+
+<hr>
+
+<h2>② 품절·수급 압박 — 어느 용량이 가장 구하기 어렵나</h2>
+
+<h3>2-1. 수급지수로 보면 {최고압박용량}의 압박이 가장 심각</h3>
+
+<blockquote>수급지수 = 입고 ÷ (입고 + 품절) · 1.0에 가까울수록 공급 안정</blockquote>
+
+<div class="chart-wrap">
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#e34948;"></span>품절 건수 (좌축)</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#eda100;border-radius:50%;"></span>수급지수 (우축 · 낮을수록 압박↑)</span>
+  </div>
+  <div class="chart-inner" style="height:250px;">
+    <canvas id="chart2" role="img" aria-label="마운자로 용량별 품절 건수와 수급지수. 7.5mg 압박 최대.">품절: 2.5mg 1,200건, 5mg 3,800건, 7.5mg 5,100건, 10mg 3,200건, 12.5mg 890건, 15mg 420건.</canvas>
+  </div>
+  <p class="chart-note">BRPInsight 원외처방 기준 · {집계기준일} 집계</p>
+</div>
+
+<table>
+  <thead><tr><th>용량</th><th>품절 건수</th><th>수급지수</th><th>압박 수준</th></tr></thead>
+  <tbody>
+    <tr><td>2.5mg</td><td>{2.5mg_품절}</td><td>{2.5mg_수급지수}</td><td>{2.5mg_압박수준}</td></tr>
+    <tr><td>5mg</td><td>{5mg_품절}</td><td>{5mg_수급지수}</td><td>{5mg_압박수준}</td></tr>
+    <tr><td>7.5mg</td><td>{7.5mg_품절}</td><td>{7.5mg_수급지수}</td><td>{7.5mg_압박수준}</td></tr>
+    <tr><td>10mg</td><td>{10mg_품절}</td><td>{10mg_수급지수}</td><td>{10mg_압박수준}</td></tr>
+    <tr><td>12.5mg</td><td>{12.5mg_품절}</td><td>{12.5mg_수급지수}</td><td>{12.5mg_압박수준}</td></tr>
+    <tr><td>15mg</td><td>{15mg_품절}</td><td>{15mg_수급지수}</td><td>{15mg_압박수준}</td></tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <strong>분석관점</strong><br>
+  {최고압박용량} 수급 압박은 증량 흐름의 병목이에요. 시작 용량 환자들이 8~12주차에 해당 용량으로 넘어오는 시점에서 공급이 받쳐주지 못하면 치료 연속성이 끊겨요. 단순 품절 건수가 아닌 수급지수로 봐야 이 병목이 드러나는 이유예요.
+</blockquote>
+
+<hr>
+
+<h2>③ 출시 이후 시계열 추이 — 어떻게 성장해왔나</h2>
+
+<h3>3-1. {분석기간} 용량별 월별 입고 신청 추이</h3>
+
+<div class="chart-wrap">
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#2a78d6;"></span>2.5mg</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#1baf7a;"></span>5mg</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#eda100;"></span>7.5mg</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#4a3aa7;"></span>10mg</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#888780;"></span>12.5+15mg</span>
+  </div>
+  <div class="chart-inner" style="height:270px;">
+    <canvas id="chart3" role="img" aria-label="마운자로 용량별 월별 입고 신청 추이 2025.08~2026.05">출시 후 5mg 주도, 10월 7.5·10mg 합류, 2026년 4월 고용량 출시.</canvas>
+  </div>
+  <p class="chart-note">▲ 표시는 용량 출시 시점 · BRPInsight 원외처방 기준</p>
+</div>
+
+<table>
+  <thead><tr><th>월</th><th>2.5mg</th><th>5mg</th><th>7.5mg</th><th>10mg</th><th>12.5mg</th><th>15mg</th></tr></thead>
+  <tbody>
+    <tr><td>25.08</td><td>{25.08_2.5}</td><td>{25.08_5}</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>25.09</td><td>{25.09_2.5}</td><td>{25.09_5}</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>25.10</td><td>{25.10_2.5}</td><td>{25.10_5}</td><td>{25.10_7.5} ▲</td><td>{25.10_10} ▲</td><td>—</td><td>—</td></tr>
+    <tr><td>25.11</td><td>{25.11_2.5}</td><td>{25.11_5}</td><td>{25.11_7.5}</td><td>{25.11_10}</td><td>—</td><td>—</td></tr>
+    <tr><td>25.12</td><td>{25.12_2.5}</td><td>{25.12_5}</td><td>{25.12_7.5}</td><td>{25.12_10}</td><td>—</td><td>—</td></tr>
+    <tr><td>26.01</td><td>{26.01_2.5}</td><td>{26.01_5}</td><td>{26.01_7.5}</td><td>{26.01_10}</td><td>—</td><td>—</td></tr>
+    <tr><td>26.02</td><td>{26.02_2.5}</td><td>{26.02_5}</td><td>{26.02_7.5}</td><td>{26.02_10}</td><td>—</td><td>—</td></tr>
+    <tr><td>26.03</td><td>{26.03_2.5}</td><td>{26.03_5}</td><td>{26.03_7.5}</td><td>{26.03_10}</td><td>—</td><td>—</td></tr>
+    <tr><td>26.04</td><td>{26.04_2.5}</td><td>{26.04_5}</td><td>{26.04_7.5}</td><td>{26.04_10}</td><td>{26.04_12.5} ▲</td><td>{26.04_15} ▲</td></tr>
+    <tr><td>26.05</td><td>{26.05_2.5}</td><td>{26.05_5}</td><td>{26.05_7.5}</td><td>{26.05_10}</td><td>{26.05_12.5}</td><td>{26.05_15}</td></tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <strong>분석관점</strong><br>
+  출시 초기엔 2.5mg·5mg이 시장을 주도했지만, 10월 7.5mg·10mg 합류 이후 구조가 빠르게 재편됐어요. 2.5mg 수요가 꾸준히 감소하는 반면 5mg·7.5mg은 안정적으로 성장하고 있다는 건 초기 진입 환자들이 증량 궤도에 올라탔다는 신호예요. {12.5mg_15mg_해설}
+</blockquote>
+
+<hr>
+
+<h2>이번 호 관전 포인트</h2>
+
+<ul>
+  <li><strong>{포인트1_용량}</strong> — {포인트1_내용}</li>
+  <li><strong>{포인트2_용량}</strong> — {포인트2_내용}</li>
+  <li><strong>{포인트3_내용}</strong></li>
+</ul>
+
+<hr>
+
+<div class="cta-wrap">
+  <p>3개 파트 전체 데이터와 지역별·월별 상세 분석은 BRPInsight에서 확인하실 수 있어요.</p>
+  <a href="https://www.brpinsight.com">전체 리포트 보러가기 →</a>
+</div>
+
+<p class="footer">
+  BRPInsight · 의약품 수급, 처방, 매출 데이터를 시장-성분-제품 단위로 체계화하여 대시보드 형태로 제공합니다.<br>
+  www.brpinsight.com
+</p>
+
+<script>
+const G = '#e1e0d9', T = '#888780';
+
+new Chart(document.getElementById('chart1'), {
+  type: 'bar',
+  data: {
+    labels: ['2.5mg','5mg','7.5mg','10mg','12.5mg','15mg'],
+    datasets: [{
+      data: [18200,28600,17400,13800,4100,2100],
+      backgroundColor: ['#c3c2b7','#1a1a18','#c3c2b7','#c3c2b7','#c3c2b7','#c3c2b7'],
+      borderRadius: 4,
+      borderSkipped: false
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.parsed.x.toLocaleString()}건` } }
+    },
+    scales: {
+      x: { ticks: { color: T, font: { size: 11 }, callback: v => (v/1000).toFixed(0)+'K' }, grid: { color: G }, border: { display: false } },
+      y: { ticks: { color: '#1a1a18', font: { size: 12, weight: '500' } }, grid: { display: false }, border: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('chart2'), {
+  type: 'bar',
+  data: {
+    labels: ['2.5mg','5mg','7.5mg','10mg','12.5mg','15mg'],
+    datasets: [
+      { type:'bar', label:'품절 건수', data:[1200,3800,5100,3200,890,420], backgroundColor:'#e34948', borderRadius:4, borderSkipped:false, yAxisID:'yL' },
+      { type:'line', label:'수급지수', data:[0.94,0.88,0.77,0.81,0.82,0.83], borderColor:'#eda100', borderWidth:2, borderDash:[4,3], pointRadius:5, pointBackgroundColor:'#eda100', pointBorderColor:'#fff', pointBorderWidth:2, tension:0.3, yAxisID:'yR' }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode:'index', intersect:false },
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ctx.dataset.label === '품절 건수' ? ` 품절 ${ctx.parsed.y.toLocaleString()}건` : ` 수급지수 ${ctx.parsed.y.toFixed(2)}` } }
+    },
+    scales: {
+      x: { ticks: { color: T, font: { size: 12 } }, grid: { display:false }, border: { display:false } },
+      yL: { position:'left', ticks: { color:'#e34948', font:{ size:11 }, callback: v => (v/1000).toFixed(1)+'K' }, grid: { color: G }, border: { display:false }, min:0, max:6500 },
+      yR: { position:'right', ticks: { color:'#eda100', font:{ size:11 }, callback: v => v.toFixed(2) }, grid: { display:false }, border: { display:false }, min:0.60, max:1.00 }
+    }
+  }
+});
+
+new Chart(document.getElementById('chart3'), {
+  type: 'line',
+  data: {
+    labels: ['25.08','25.09','25.10','25.11','25.12','26.01','26.02','26.03','26.04','26.05'],
+    datasets: [
+      { label:'2.5mg', data:[3200,3800,2900,2400,2100,1900,1700,1600,1400,1100], borderColor:'#2a78d6', borderWidth:2, pointRadius:3, tension:0.3, fill:false },
+      { label:'5mg',   data:[1800,4200,3900,3500,3100,2900,2700,2800,3100,3500], borderColor:'#1baf7a', borderWidth:2.5, pointRadius:3, tension:0.3, fill:false },
+      { label:'7.5mg', data:[null,null,800,1600,2200,2500,2800,2900,3000,3100],  borderColor:'#eda100', borderWidth:2, borderDash:[5,3], pointRadius:3, tension:0.3, fill:false },
+      { label:'10mg',  data:[null,null,null,600,1200,1600,1900,2100,2300,2400],  borderColor:'#4a3aa7', borderWidth:2, borderDash:[2,2], pointRadius:3, tension:0.3, fill:false },
+      { label:'12.5+15mg', data:[null,null,null,null,null,null,null,null,800,1400], borderColor:'#888780', borderWidth:2, borderDash:[3,3], pointRadius:3, tension:0.3, fill:false }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode:'index', intersect:false },
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ctx.parsed.y != null ? ` ${ctx.dataset.label}  ${ctx.parsed.y.toLocaleString()}건` : '' } }
+    },
+    scales: {
+      x: { ticks: { color: T, font:{ size:11 }, autoSkip:false, maxRotation:0 }, grid: { display:false }, border: { color:'#c3c2b7' } },
+      y: { ticks: { color: T, font:{ size:11 }, callback: v => (v/1000).toFixed(1)+'K' }, grid: { color: G }, border: { display:false }, min:0 }
+    }
+  }
+});
+</script>
+</body>
+</html>
