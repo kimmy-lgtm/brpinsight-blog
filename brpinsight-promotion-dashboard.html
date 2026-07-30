@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>BRPInsight 제약바이오 실무자 익명 설문 프로모션</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 32px;
+  background: #f7f6f3;
+  color: #1a1a18;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 880px; margin: 0 auto; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.sub { font-size: 14px; color: #6b6a64; margin: 0 0 28px; }
+h2 { font-size: 17px; font-weight: 600; margin: 36px 0 12px; }
+.card { background: #ffffff; border: 1px solid #e5e3db; border-radius: 12px; padding: 16px; }
+.grid { display: grid; gap: 12px; }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.metric-label { font-size: 12px; color: #6b6a64; margin: 0 0 6px; }
+.metric-value { font-size: 22px; font-weight: 600; margin: 0; }
+.badge { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 6px; font-weight: 600; }
+.badge-blue { background: #e6f1fb; color: #0c447c; }
+.badge-gray { background: #f1efe8; color: #444441; }
+.badge-green { background: #eaf3de; color: #27500a; }
+.badge-amber { background: #faeeda; color: #633806; }
+.chan-card { border-radius: 12px; padding: 16px; background: #ffffff; }
+.chan-card.accent { border: 2px solid #378add; }
+.chan-card.plain { border: 1px solid #e5e3db; }
+.chan-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.chan-title p { margin: 0; font-weight: 600; font-size: 15px; }
+.chan-desc { font-size: 13px; color: #55534d; margin: 0 0 4px; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: #6b6a64; margin-bottom: 8px; flex-wrap: wrap; }
+.dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 8px 6px; color: #6b6a64; font-weight: 600; border-bottom: 1px solid #cfcdc3; }
+td { padding: 8px 6px; border-bottom: 1px solid #e5e3db; }
+.right { text-align: right; }
+.muted { color: #6b6a64; }
+.tl-track { position: relative; height: 22px; background: #f1efe8; border-radius: 6px; margin-bottom: 6px; }
+.tl-bar { position: absolute; height: 100%; border-radius: 6px; }
+.tl-label { font-size: 12px; margin: 0 0 14px; }
+.tl-axis { display: flex; justify-content: space-between; font-size: 11px; color: #9a988f; margin: 4px 0 8px; }
+.point-title { font-weight: 600; font-size: 14px; margin: 0 0 4px; }
+.point-desc { font-size: 13px; color: #55534d; margin: 0; }
+.footnote { font-size: 12px; color: #9a988f; margin: 4px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>[제약·바이오 실무자 익명 실태조사] "우리 회사만 이런가요?"</h1>
+  <p class="sub">BRPInsight 프로모션 대시보드 · 예산 50만원 · 인스타그램/링크드인/네이버 블로그/뉴스레터 · 2026년 8월 5일 ~ 8월 31일</p>
+
+  <div class="grid grid-4">
+    <div class="card">
+      <p class="metric-label">총 예산</p>
+      <p class="metric-value">500,000원</p>
+    </div>
+    <div class="card">
+      <p class="metric-label">인스타그램 광고</p>
+      <p class="metric-value">1만원 x 20일</p>
+    </div>
+    <div class="card">
+      <p class="metric-label">경품비 비중</p>
+      <p class="metric-value">60%</p>
+    </div>
+    <div class="card">
+      <p class="metric-label">캠페인 기간</p>
+      <p class="metric-value">8/5 ~ 8/31</p>
+    </div>
+  </div>
+
+  <h2>예산 배분</h2>
+  <div class="legend">
+    <span><span class="dot" style="background:#2a78d6;"></span>인스타그램 광고비 20만원 (40%)</span>
+    <span><span class="dot" style="background:#1baf7a;"></span>경품비 30만원 (60%)</span>
+  </div>
+  <div style="position: relative; width: 100%; height: 220px;">
+    <canvas id="budgetChart" role="img" aria-label="예산 배분 도넛 차트: 인스타그램 광고비 20만원, 경품비 30만원">예산 배분: 인스타그램 광고비 20만원(40%), 경품비 30만원(60%)</canvas>
+  </div>
+  <p class="footnote">링크드인 광고와 리포트 제작비는 편성하지 않고, 링크드인은 오가닉 포스팅으로, 리포트는 무료 템플릿으로 자체 제작합니다.</p>
+
+  <h2>캠페인 타임라인</h2>
+  <p class="footnote" style="margin-bottom:12px;">8월 2주차 3일(8/5 수 ~ 8/7 금)에 오픈하는 것으로 가정했습니다.</p>
+
+  <div class="tl-track"><div class="tl-bar" style="left:12.9%; width:9.7%; background:#eb6834;"></div></div>
+  <p class="tl-label"><b>오픈 이벤트</b> <span class="muted">· 8/5 ~ 8/7 (3일)</span></p>
+
+  <div class="tl-track"><div class="tl-bar" style="left:12.9%; width:64.5%; background:#2a78d6;"></div></div>
+  <p class="tl-label"><b>인스타그램 유료 광고</b> <span class="muted">· 8/5 ~ 8/24 (20일, 일 1만원)</span></p>
+
+  <div class="tl-track"><div class="tl-bar" style="left:12.9%; width:77.4%; background:#1baf7a;"></div></div>
+  <p class="tl-label"><b>익명 게시판 참여 · 리포트 제작</b> <span class="muted">· 8/5 ~ 8/28</span></p>
+
+  <div class="tl-track"><div class="tl-bar" style="left:90.3%; width:9.7%; background:#e87ba4;"></div></div>
+  <p class="tl-label"><b>리포트 발송 · 경품 안내</b> <span class="muted">· 8/29 ~ 8/31 (마감)</span></p>
+
+  <div class="tl-axis"><span>8/1</span><span>8/8</span><span>8/15</span><span>8/22</span><span>8/29</span><span>8/31</span></div>
+
+  <h2>채널별 운영 가이드</h2>
+  <div class="grid grid-2">
+    <div class="chan-card accent">
+      <div class="chan-title"><p>인스타그램</p><span class="badge badge-blue" style="margin-left:auto;">20만원 · 유료광고</span></div>
+      <p class="chan-desc">목적: CRA, MR, 신입~대리급 실무자 감성 공감대 형성 + 타겟 유입</p>
+      <p class="chan-desc">형식: 실무 짤방, 카드뉴스 · 익명 닉네임 유희 콘텐츠 · 8/5~8/24 일 1만원 스폰서드</p>
+    </div>
+    <div class="chan-card plain">
+      <div class="chan-title"><p>링크드인</p><span class="badge badge-gray" style="margin-left:auto;">무료 · 오가닉</span></div>
+      <p class="chan-desc">목적: 제약사 본사 PM, BD, RA, 마케팅 인력 유입 (오가닉 포스팅으로 대체)</p>
+      <p class="chan-desc">형식: 인포그래픽 카드뉴스, 아티클 · 유료 광고 없이 자연 도달 극대화</p>
+    </div>
+    <div class="chan-card plain">
+      <div class="chan-title"><p>네이버 블로그</p><span class="badge badge-green" style="margin-left:auto;">무료</span></div>
+      <p class="chan-desc">목적: 검색 유입, 프로모션 취지의 깊이 있는 전달</p>
+      <p class="chan-desc">형식: 실무자 에세이·컬럼 톤, 커뮤니티 오픈 비하인드 스토리</p>
+    </div>
+    <div class="chan-card plain">
+      <div class="chan-title"><p>뉴스레터</p><span class="badge badge-amber" style="margin-left:auto;">무료</span></div>
+      <p class="chan-desc">목적: 기존 회원 활성화, 첫 글 작성 유도</p>
+      <p class="chan-desc">형식: 무작위 닉네임 부여 메일, 첫 글 CTA</p>
+    </div>
+  </div>
+
+  <h2>참여 메커니즘</h2>
+  <div class="grid grid-4">
+    <div class="card"><p class="point-title">1. 글 작성</p><p class="point-desc">익명 게시판에 현장 고민, 팁, 썰 공유</p></div>
+    <div class="card"><p class="point-title">2. 기본 리워드</p><p class="point-desc">전 참여자 대상 실무자 속마음 리포트 PDF</p></div>
+    <div class="card"><p class="point-title">3. 프리미엄 리워드</p><p class="point-desc">우수·인기 글 대상 실무 도움 경험재 경품</p></div>
+  </div>
+
+  <h2>예산 배분 상세</h2>
+  <table>
+    <thead>
+      <tr><th>구분</th><th>집행 항목</th><th class="right">예산</th><th>비고</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>광고비</td><td>인스타그램 타겟 광고</td><td class="right">200,000원</td>
+        <td class="muted">일 1만원 x 20일 (8/5~8/24)</td>
+      </tr>
+      <tr>
+        <td>경품비</td><td>베스트 게시물 5명</td><td class="right">150,000원</td>
+        <td class="muted">신세계·배민 상품권 3만원 x5</td>
+      </tr>
+      <tr>
+        <td></td><td>우수 참여자 20명</td><td class="right">150,000원</td>
+        <td class="muted">스타벅스 상품권 1만원 내외 x20</td>
+      </tr>
+      <tr>
+        <td style="font-weight:600;">합계</td><td></td><td class="right" style="font-weight:600;">500,000원</td><td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>성공 포인트</h2>
+  <div class="grid grid-2">
+    <div class="card"><p class="point-title">명분 제공</p><p class="point-desc">경품이 아닌 정보 교환과 리포트 수령이 참여 동기</p></div>
+    <div class="card"><p class="point-title">데이터 자산화</p><p class="point-desc">누적 글이 2차 콘텐츠로 재활용되어 지속 트래픽 창출</p></div>
+    <div class="card" style="grid-column: 1 / -1;"><p class="point-title">닉네임 노출</p><p class="point-desc">우직한 영업왕, 승인 기다리는 RA 등 재미있는 닉네임으로 자연스러운 흥미 유발</p></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.js" integrity="sha384-iU8HYtnGQ8Cy4zl7gbNMOhsDTTKX02BTXptVP/vqAWIaTfM7isw76iyZCsjL2eVi" crossorigin="anonymous"></script>
+<script>
+new Chart(document.getElementById('budgetChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['인스타그램 광고비', '경품비'],
+    datasets: [{
+      data: [200000, 300000],
+      backgroundColor: ['#2a78d6', '#1baf7a'],
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: (ctx) => ctx.label + ': ' + ctx.parsed.toLocaleString() + '원' } }
+    }
+  }
+});
+</script>
+</body>
+</html>
